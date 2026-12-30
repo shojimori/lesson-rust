@@ -16,7 +16,7 @@ export RUSTUP_HOME := $(CARGO_HOME_DIR:%/.cargo=%/.rustup)
 endif
 endif
 
-LESSONS := lesson-00-hello-world lesson-01-ownership-and-borrowing lesson-02-lifetimes
+LESSONS := lesson-00-hello-world lesson-01-ownership-and-borrowing lesson-02-lifetimes lesson-03-types-and-patterns
 
 .PHONY: all $(LESSONS)
 all: $(LESSONS)

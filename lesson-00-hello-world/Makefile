@@ -1,5 +1,15 @@
-# cargo (rustup) が PATH に無い素のシェルからでも実行できるよう、先頭で PATH を補う
-export PATH := $(or $(HOME),/home/muse)/.cargo/bin:$(PATH)
+# cargo (rustup) の解決:
+#   PATH 上に cargo があればそれを使い、無ければ既知の rustup 配置を探して使う。
+#   実行ユーザーや HOME には依存しない。ツールチェインの配置 (RUSTUP_HOME) は、
+#   見つけた cargo の配置から導出して合わせる（root のように HOME が異なる
+#   ユーザーでも、cargo の実体とツールチェインの対応がずれないようにするため）。
+ifeq (,$(shell command -v cargo 2>/dev/null))
+CARGO_HOME_DIR := $(shell for d in /home/muse/.cargo $(HOME)/.cargo; do if [ -x "$$d/bin/cargo" ]; then echo "$$d"; break; fi; done)
+ifneq (,$(CARGO_HOME_DIR))
+export PATH := $(CARGO_HOME_DIR)/bin:$(PATH)
+export RUSTUP_HOME := $(CARGO_HOME_DIR:%/.cargo=%/.rustup)
+endif
+endif
 
 run:
 	cargo run
